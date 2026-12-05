@@ -28,6 +28,25 @@ namespace Gyakorlas2
                 }
             }
         }
-        public string Szoveg => $"A csiscska {Ertek}-et húzott.";
+        public string Szoveg => $"A csiscska {Ertek}-et húzott: {Nev}x.";
+
+        private string _nev = "Hányszor?";
+        public string Nev {
+            get => _nev;
+            set {
+                if (_nev != value) {
+                    _nev = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(Szoveg));
+                }
+            }
+        }
+
+        public RelayCommand ResetCommand { get; }
+
+        public DataModel() {
+            ResetCommand = new RelayCommand(() => { Ertek = 69; Nev = "NOS?"; });
+        }
+
     }
 }

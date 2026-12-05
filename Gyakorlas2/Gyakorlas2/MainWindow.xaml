@@ -17,6 +17,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
@@ -26,9 +28,16 @@
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Anyád életkora:" VerticalAlignment="Center"/>
 
-        <Slider Grid.Row="0" Grid.Column="20" Minimum="5" Maximum="45" Value="{Binding Ertek, Mode=TwoWay}"/>
+        <Slider Grid.Row="0" Grid.Column="1" Minimum="5" Maximum="45" Value="{Binding Ertek, Mode=TwoWay}"/>
 
-        <TextBlock Grid.Row="100" Grid.Column="20" Text="{Binding Szoveg}" FontSize="15"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Szoveg}" FontSize="15"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Na?" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Nev, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Button Grid.Row="3" Grid.Column="0" Content="Buzi" Command="{Binding ResetCommand}"/>
+
+
+
 
     </Grid>
 </Window>
