@@ -17,14 +17,20 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="150"/>
-            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="500"/>
+            <ColumnDefinition Width="500"/>
         </Grid.ColumnDefinitions>
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Érték-Bameg" VerticalAlignment="Center"/>
         <Slider Grid.Row="0" Grid.Column="1" Minimum="0" Maximum="169" Value="{Binding Ertek, Mode=TwoWay}"/>
         <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="20" Text="{Binding Szoveg}" FontSize="20"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Hányszor?" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Button Grid.Row="3" Grid.Column="0" Content="Nyomd meg te buzi" Command="{Binding Reset}"/>
     </Grid>
 </Window>

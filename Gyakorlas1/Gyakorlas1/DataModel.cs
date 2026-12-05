@@ -27,6 +27,24 @@ namespace Gyakorlas1
                 }
             }
         }
-        public string Szoveg => $"A csúszka értéke: {Ertek}";
+        public string Szoveg => $"A csúszka értéke: {Ertek} és ennyiszer basztam szét a női családtagjaid: {Name}";
+
+        private string _name = "0";
+        public string Name { 
+            get => _name;
+            set {
+                if (_name != value) {
+                    _name = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(Szoveg));
+                }
+            }
+        }
+
+        public RelayCommand Reset { get; }
+        public DataModel()
+        {
+            Reset = new RelayCommand(() => { Ertek = 69; Name = "Még egyszer sem."; });
+        }
     }
 }
