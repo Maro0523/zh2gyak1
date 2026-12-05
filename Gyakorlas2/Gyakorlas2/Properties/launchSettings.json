@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Gyakorlas2 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Gyakorlas2 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
