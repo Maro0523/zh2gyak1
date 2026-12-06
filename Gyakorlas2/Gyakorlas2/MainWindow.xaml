@@ -24,6 +24,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="500"/>
+            <ColumnDefinition Width="300"/>
         </Grid.ColumnDefinitions>
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Anyád életkora:" VerticalAlignment="Center"/>
@@ -36,8 +37,9 @@
         <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Nev, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Button Grid.Row="3" Grid.Column="0" Content="Buzi" Command="{Binding ResetCommand}"/>
 
+        <Button Grid.Row="3" Grid.Column="1" Content="Ribi felvétele" Command="{Binding Hozzaad}"/>
 
-
+        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Ribancok}" DisplayMemberPath="Leiras"/>
 
     </Grid>
 </Window>
