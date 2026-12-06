@@ -6,13 +6,14 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Gyakorlas1
 {
     public class DataModel : INotifyPropertyChanged
     {
         public ObservableCollection<Tetel> Tetelek { get; } = new();
-        public RelayCommand HozzaadCommand { get; }
         
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -45,11 +46,34 @@ namespace Gyakorlas1
             }
         }
 
+        private string _osszegSzamol = "A kurva anyád! ;)";
+        public string OsszegSzamol { 
+            get => _osszegSzamol;
+            set {
+                if (_osszegSzamol != value) {
+                    _osszegSzamol = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public RelayCommand Reset { get; }
+        public RelayCommand HozzaadCommand { get; }
+
+        public RelayCommand Szamol { get; }
         public DataModel()
         {
             Reset = new RelayCommand(() => { Ertek = 69; Name = "Még egyszer sem."; });
             HozzaadCommand = new RelayCommand(() => { Tetelek.Add(new Tetel { Name = this.Name, Ertek = this.Ertek }); });
+            Szamol = new RelayCommand(async () =>
+            {
+                OsszegSzamol = "Szex...";
+                await Task.Delay(2000);
+                
+                int osszes = Tetelek.Sum(t => t.Ertek);
+                int osszesenNagyok = Tetelek.Count(t => t.Ertek > 40);
+                OsszegSzamol = $"Összesen:{osszes} | Nagyok összesen: {osszesenNagyok}";
+            });
         }
     }
 }
