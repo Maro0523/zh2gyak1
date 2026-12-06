@@ -61,6 +61,16 @@ namespace Gyakorlas3
             }
         }
 
+        private Picsa? _selectedPicsa = null;
+        public Picsa? SelectedPicsa {
+            get => _selectedPicsa;
+            set {
+                if (_selectedPicsa != value) {
+                    _selectedPicsa = value;
+                }
+            }
+        }
+
         public RelayCommand ResetCommand { get; }
         public RelayCommand Hozzaad { get; }
         public RelayCommand Szamol { get; }
@@ -70,6 +80,7 @@ namespace Gyakorlas3
             Hozzaad = new RelayCommand(() => {Picsak.Add(new Picsa{ Nev = this.Nev, Ertek = this.Ertek}); });
             Szamol = new RelayCommand(async () => {
                 OsszegSzoveg = "Szamolas...";
+                await Task.Delay(2000);
                 int osszesen = Picsak.Sum(t => t.Ertek);
                 int nagyokDarab = Picsak.Count(t => t.Ertek > 100);
                 OsszegSzoveg = $"Összes baszás: {osszesen} | 100 feletti baszás: {nagyokDarab}";

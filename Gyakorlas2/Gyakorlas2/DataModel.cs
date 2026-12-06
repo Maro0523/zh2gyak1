@@ -58,6 +58,17 @@ namespace Gyakorlas2
             }
         }
 
+        private Ribanc? _selectedRibanc = null;
+        public Ribanc? SelectedRibanc {
+            get => _selectedRibanc;
+            set {
+                if (_selectedRibanc != value) {
+                    _selectedRibanc = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public RelayCommand ResetCommand { get; }
         public RelayCommand Hozzaad { get; }
 

@@ -36,7 +36,16 @@
         <Button Grid.Row="3" Grid.Column="0" Content="Nyomd meg te buzi" Command="{Binding Reset}"/>
         
         <Button Grid.Row="3" Grid.Column="1" Content="Hozzaad" Command="{Binding HozzaadCommand}"/>
-        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Tetelek}" DisplayMemberPath="Leiras"/>
+        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Tetelek}" SelectedItem="{Binding SelectedTetel, Mode=TwoWay}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="15">
+                        <TextBlock Text="{Binding Name}" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Ertek}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
 
         <Button Grid.Row="4" Grid.Column="0" Content="Fasszopó" Command="{Binding Szamol}"/>
         <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding OsszegSzamol}" VerticalAlignment="Center" FontSize="18" FontFamily="Cascadia Code" FontWeight="Bold"/>
