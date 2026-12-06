@@ -6,6 +6,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Gyakorlas2
 {
@@ -14,7 +16,6 @@ namespace Gyakorlas2
         public event PropertyChangedEventHandler? PropertyChanged;
 
         public ObservableCollection<Ribanc> Ribancok { get; } = new();
-        public RelayCommand Hozzaad { get; }
 
         private void OnPropertyChanged([CallerMemberName] string? name = null)
         {
@@ -46,11 +47,33 @@ namespace Gyakorlas2
             }
         }
 
+        private string _osszegSzoveg = "Buzi vagy!";
+        public string OsszegSzoveg { 
+            get => _osszegSzoveg;
+            set {
+                if (_osszegSzoveg != value) { 
+                    _osszegSzoveg= value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public RelayCommand ResetCommand { get; }
+        public RelayCommand Hozzaad { get; }
+
+        public RelayCommand Szamol { get; }
 
         public DataModel() {
             ResetCommand = new RelayCommand(() => { Ertek = 69; Nev = "NOS?"; });
             Hozzaad = new RelayCommand(() => { Ribancok.Add(new Ribanc{ Nev = this.Nev, Ertek = this.Ertek }); });
+            Szamol = new RelayCommand(async () =>
+            {
+                OsszegSzoveg = "Számolóm geci...";
+                await Task.Delay(1000);
+                int osszesen = Ribancok.Sum(r => r.Ertek);
+                int nagyokDb = Ribancok.Count(r => r.Ertek > 50);
+                OsszegSzoveg = $"Összes punci: {osszesen} | idős punik: {nagyokDb}";
+            });
         }
 
     }

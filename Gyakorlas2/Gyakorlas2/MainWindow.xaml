@@ -19,6 +19,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
@@ -38,8 +39,10 @@
         <Button Grid.Row="3" Grid.Column="0" Content="Buzi" Command="{Binding ResetCommand}"/>
 
         <Button Grid.Row="3" Grid.Column="1" Content="Ribi felvétele" Command="{Binding Hozzaad}"/>
-
         <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Ribancok}" DisplayMemberPath="Leiras"/>
+
+        <Button Grid.Row="4" Grid.Column="0" Content="Puncik?" Command="{Binding Szamol}"/>
+        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding OsszegSzoveg}" VerticalAlignment="Center" FontSize="25" FontStyle="Italic"/>
 
     </Grid>
 </Window>
