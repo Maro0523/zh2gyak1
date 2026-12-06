@@ -6,6 +6,8 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Gyakorlas3
 {
@@ -13,7 +15,6 @@ namespace Gyakorlas3
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         public ObservableCollection<Picsa> Picsak { get; } = new();
-        public RelayCommand Hozzaad { get; }
 
 
         private void OnPropertyChanged([CallerMemberName] string? name = null) { 
@@ -46,11 +47,33 @@ namespace Gyakorlas3
             }
         }
 
+        private string _osszegSzoveg = "Összesen ennyiszer basztunk";
+        public string OsszegSzoveg
+        {
+            get => _osszegSzoveg;
+            set
+            {
+                if (_osszegSzoveg != value)
+                {
+                    _osszegSzoveg = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public RelayCommand ResetCommand { get; }
+        public RelayCommand Hozzaad { get; }
+        public RelayCommand Szamol { get; }
 
         public DataModel() {
             ResetCommand = new RelayCommand(() => { Ertek = 0; Nev = "NaKit?"; });
             Hozzaad = new RelayCommand(() => {Picsak.Add(new Picsa{ Nev = this.Nev, Ertek = this.Ertek}); });
+            Szamol = new RelayCommand(async () => {
+                OsszegSzoveg = "Szamolas...";
+                int osszesen = Picsak.Sum(t => t.Ertek);
+                int nagyokDarab = Picsak.Count(t => t.Ertek > 100);
+                OsszegSzoveg = $"Összes baszás: {osszesen} | 100 feletti baszás: {nagyokDarab}";
+            });
         }
     }
 
