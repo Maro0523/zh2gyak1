@@ -57,6 +57,18 @@ namespace Gyakorlas1
             }
         }
 
+        private Tetel? _selectedTetel = null;
+        public Tetel? SelectedTetel
+        {
+            get => _selectedTetel;
+            set {
+                if (_selectedTetel != value) {
+                    _selectedTetel = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public RelayCommand Reset { get; }
         public RelayCommand HozzaadCommand { get; }
 
