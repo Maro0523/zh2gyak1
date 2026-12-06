@@ -24,17 +24,22 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="500"/>
+            <ColumnDefinition Width="500"/>
         </Grid.ColumnDefinitions>
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Alkalmak:" VerticalAlignment="Center"/>
 
-        <Slider Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Minimum="0" Maximum="500" Value="{Binding Ertek, Mode=TwoWay}"/>
+        <Slider Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Minimum="0" Maximum="100" Value="{Binding Ertek, Mode=TwoWay}"/>
 
-        <TextBlock Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="20" Text="{Binding Szoveg}" FontSize="20"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="5" Text="{Binding Szoveg}" FontSize="20"/>
 
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Illető:" VerticalAlignment="Center"/>
         <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Nev, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Reset" Command="{Binding ResetCommand}"/>
+
+        <Button Grid.Row="3" Grid.Column="1" Content="Baszás" Command="{Binding Hozzaad}"/>
+
+        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Picsak}" DisplayMemberPath="Leiras"/>
 
     </Grid>
 </Window>
