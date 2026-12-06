@@ -5,11 +5,15 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Collections.ObjectModel;
 
 namespace Gyakorlas1
 {
     public class DataModel : INotifyPropertyChanged
     {
+        public ObservableCollection<Tetel> Tetelek { get; } = new();
+        public RelayCommand HozzaadCommand { get; }
+        
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private void OnPropertyChanged([CallerMemberName] string? name = null) { 
@@ -45,6 +49,7 @@ namespace Gyakorlas1
         public DataModel()
         {
             Reset = new RelayCommand(() => { Ertek = 69; Name = "Még egyszer sem."; });
+            HozzaadCommand = new RelayCommand(() => { Tetelek.Add(new Tetel { Name = this.Name, Ertek = this.Ertek }); });
         }
     }
 }

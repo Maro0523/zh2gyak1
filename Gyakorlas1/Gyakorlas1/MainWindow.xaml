@@ -23,6 +23,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="500"/>
             <ColumnDefinition Width="500"/>
+            <ColumnDefinition Width="300"/>
         </Grid.ColumnDefinitions>
 
         <TextBlock Grid.Row="0" Grid.Column="0" Text="Érték-Bameg" VerticalAlignment="Center"/>
@@ -32,5 +33,8 @@
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Hányszor?" VerticalAlignment="Center"/>
         <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Button Grid.Row="3" Grid.Column="0" Content="Nyomd meg te buzi" Command="{Binding Reset}"/>
+        <Button Grid.Row="3" Grid.Column="1" Content="Hozzaad" Command="{Binding HozzaadCommand}"/>
+
+        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Tetelek}" DisplayMemberPath="Leiras"/>
     </Grid>
 </Window>
