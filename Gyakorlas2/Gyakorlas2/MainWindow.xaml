@@ -39,7 +39,17 @@
         <Button Grid.Row="3" Grid.Column="0" Content="Buzi" Command="{Binding ResetCommand}"/>
 
         <Button Grid.Row="3" Grid.Column="1" Content="Ribi felvétele" Command="{Binding Hozzaad}"/>
-        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Ribancok}" DisplayMemberPath="Leiras"/>
+        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Ribancok}" SelectedItem="{Binding SelectedRibanc, Mode=TwoWay}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="15">
+                        <TextBlock Text="{Binding Nev}" IsColorFontEnabled="True" VerticalAlignment="Center"/>
+                        <Slider Maximum="500" Minimum="0" Value="{Binding Ertek, Mode=TwoWay}" Width="100"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
 
         <Button Grid.Row="4" Grid.Column="0" Content="Puncik?" Command="{Binding Szamol}"/>
         <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding OsszegSzoveg}" VerticalAlignment="Center" FontSize="25" FontStyle="Italic"/>

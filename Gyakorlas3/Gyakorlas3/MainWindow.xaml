@@ -39,7 +39,16 @@
         <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Reset" Command="{Binding ResetCommand}"/>
 
         <Button Grid.Row="3" Grid.Column="1" Content="Baszás" Command="{Binding Hozzaad}"/>
-        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Picsak}" DisplayMemberPath="Leiras"/>
+        <ListView Grid.Row="0" Grid.Column="2" Grid.RowSpan="4" ItemsSource="{Binding Picsak}" SelectedItem="SelectedPicsa">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Nev}" FontSize="15" FontWeight="Bold"/>
+                        <Slider Value="{Binding Ertek, Mode=TwoWay}" Minimum="0" Maximum="200"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
 
         <Button Grid.Row="4" Grid.Column="0" Content="Számold ki te fasz" Command="{Binding Szamol}"/>
         <TextBlock Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding OsszegSzoveg}" VerticalAlignment="Center" FontSize="15"/>
