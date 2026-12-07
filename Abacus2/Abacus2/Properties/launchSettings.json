@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Abacus2 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Abacus2 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

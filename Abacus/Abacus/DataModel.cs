@@ -9,6 +9,7 @@ namespace Abacus
     public class DataModel : INotifyPropertyChanged
     {
         public ObservableCollection<AbacusRow> AbacusRow { get; } = new();
+
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string? name = null) { 
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
