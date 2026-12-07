@@ -23,9 +23,11 @@ namespace Abacus
     /// </summary>
     public sealed partial class MainWindow : Window
     {
+        public DataModel? Model { get; } = new DataModel();
         public MainWindow()
         {
-            InitializeComponent();
+            this.InitializeComponent();
+            RootGrid.DataContext = Model;
         }
     }
 }

@@ -13,7 +13,34 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid>
+    <Grid x:Name="RootGrid" Padding="20" RowSpacing="10" ColumnSpacing="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
 
+        <ListView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" ItemsSource="{Binding AbacusRow}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="15">
+                        <TextBlock Text="{Binding PlaceValue}" Width="60" VerticalAlignment="Center"/>
+                        <Slider Minimum="0" Maximum="9" Width="200" Value="{Binding Value, Mode=TwoWay}"/>
+                        <TextBlock Text="{Binding Value}" VerticalAlignment="Center"/>
+                          
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Button Grid.Row="0" Grid.Column="3" Content="Új sor" Command="{Binding AddRowCommand}"/>
+        <Button Grid.Row="1" Grid.Column="3" Content="Összead" Command="{Binding Calculate}"/>
+        <TextBlock Grid.Row="2" Grid.Column="3" Text="{Binding SumText}" VerticalAlignment="Center"/>
     </Grid>
 </Window>
